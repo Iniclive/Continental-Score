@@ -1,0 +1,19 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Continental (emuladores)",
+      "request": "launch",
+      "type": "dart",
+      "program": "lib/main.dart",
+      "toolArgs": ["--dart-define=USE_FIREBASE_EMULATOR=true"],
+      "preLaunchTask": "Start environment"
+    },
+    {
+      "name": "Continental (Firebase real)",
+      "request": "launch",
+      "type": "dart",
+      "program": "lib/main.dart"
+    }
+  ]
+}

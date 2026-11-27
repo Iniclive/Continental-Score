@@ -1,0 +1,75 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Start environment",
+      "detail": "flutter pub get y, después, build_runner watch y los emuladores de Firebase en paralelo",
+      "dependsOrder": "sequence",
+      "dependsOn": ["flutter pub get", "Background services"],
+      "problemMatcher": []
+    },
+    {
+      "label": "flutter pub get",
+      "type": "shell",
+      "command": "flutter pub get",
+      "problemMatcher": [],
+      "presentation": { "reveal": "silent" }
+    },
+    {
+      "label": "Background services",
+      "detail": "build_runner watch y emuladores de Firebase en paralelo",
+      "dependsOrder": "parallel",
+      "dependsOn": ["build_runner watch", "Firebase emulators"],
+      "problemMatcher": []
+    },
+    {
+      "label": "build_runner watch",
+      "type": "shell",
+      "command": "dart run build_runner watch --delete-conflicting-outputs",
+      "isBackground": true,
+      "presentation": { "reveal": "silent", "panel": "dedicated" },
+      "problemMatcher": {
+        "owner": "build_runner",
+        "pattern": { "regexp": "^__never_matches__$", "file": 1, "location": 2, "message": 3 },
+        "background": {
+          "activeBegins": true,
+          "beginsPattern": "(Starting Build|Generating build script|Building)",
+          "endsPattern": "(Succeeded after|Failed after|Built with build_runner|wrote \\d+ outputs?|Failed to build)"
+        }
+      }
+    },
+    {
+      "label": "Firebase emulators",
+      "type": "shell",
+      "command": "mkdir .emulator-data 2>nul & firebase emulators:start --only auth,firestore --import .emulator-data --export-on-exit",
+      "options": { "shell": { "executable": "cmd.exe", "args": ["/d", "/c"] } },
+      "isBackground": true,
+      "presentation": { "reveal": "silent", "panel": "dedicated" },
+      "problemMatcher": {
+        "owner": "firebase",
+        "pattern": { "regexp": "^__never_matches__$", "file": 1, "location": 2, "message": 3 },
+        "background": {
+          "activeBegins": true,
+          "beginsPattern": "Starting emulators",
+          "endsPattern": "(All emulators ready|Error:)"
+        }
+      }
+    },
+    {
+      "label": "Verify",
+      "detail": "Los 4 comandos de DT 14.1 en secuencia",
+      "type": "shell",
+      "command": "dart run build_runner build --delete-conflicting-outputs && dart format --output=none --set-exit-if-changed . && flutter analyze && flutter test",
+      "options": { "shell": { "executable": "cmd.exe", "args": ["/d", "/c"] } },
+      "group": { "kind": "test", "isDefault": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "Stop environment",
+      "detail": "Exporta los datos de los emuladores y cierra build_runner y los emuladores",
+      "type": "shell",
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/stop.ps1",
+      "problemMatcher": []
+    }
+  ]
+}
