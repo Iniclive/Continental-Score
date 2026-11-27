@@ -21,4 +21,5 @@ Regla obligatoria. Si crees que no encaja en un caso concreto, pregunta antes de
 - **Siempre** usa imports `package:` y un archivo por clase pública; archivos en `snake_case`. → [DT 13.1](../../docs/design/technical-design.md#131-estructura-y-organización)
 - **Nunca** uses `dynamic` ni el operador `!`. → [DT 13.4](../../docs/design/technical-design.md#134-datos-y-dominio)
 - **Nunca** añadas `get_it`, `injectable`, `provider`, `bloc`, `dartz`, `fpdart`, `firebase_dynamic_links`, Cloud Functions ni Cloud Storage. → [DT 12.3](../../docs/design/technical-design.md#123-decisiones-sobre-lo-que-no-se-añade)
+- **Nunca** importes `package:flutter/material.dart`: Material viene de `package:material_ui/material_ui.dart`. → [DT 12.1](../../docs/design/technical-design.md#121-de-ejecución-dependencies)
 - **Nunca** añadas un paquete que no esté en DT 12 sin preguntar. → [DT 12](../../docs/design/technical-design.md#12-dependencias)

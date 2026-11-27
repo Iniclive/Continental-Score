@@ -1,0 +1,10 @@
+rules_version = '2';
+
+// Reglas provisionales: todo denegado hasta implementar las de DF 8 y DT 8.4.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

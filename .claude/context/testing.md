@@ -38,6 +38,6 @@ description: Índice de la estrategia de pruebas (DT 14.1) y de cómo escribir t
 
 ## Pendiente: no decidir sin preguntar
 
-- **Herramienta para las pruebas de reglas:** DT 14.1 dice "emulador de Firebase", pero no con qué se escriben (por ejemplo, `@firebase/rules-unit-testing` en Node, que añadiría un `package.json`).
+- **Herramienta para las pruebas de reglas:** DT 14.1 dice "emulador de Firebase", pero no con qué se escriben (por ejemplo, `@firebase/rules-unit-testing` en Node, que añadiría un `package.json`). Mientras tanto, el `firestore.rules` provisional (deniega todo) va sin test, por excepción aceptada. Se decide en el primer `firestore-change` con reglas reales, que añade sus tests.
 - **Trabajo de CI con emulador:** previsto en DT 14.2 ("Más adelante"), sin fecha.
 - **Cobertura mínima:** no definida.

@@ -21,7 +21,7 @@ description: Índice de arquitectura, estado, navegación, dominio, errores y de
   → [DT 4](../../docs/design/technical-design.md#4-estructura-de-carpetas) · título: "4. Estructura de carpetas"
 - **Estructura interna:** `domain/{entities,repositories,usecases}`, `data/{datasources,models,mappers,repositories,providers}`, `presentation/{screens,widgets,providers}`. Solo se crean las carpetas necesarias.
   → [DT 4.1](../../docs/design/technical-design.md#41-estructura-interna-de-una-feature) · título: "4.1 Estructura interna de una feature"
-- **Responsabilidades:** tabla de las 10 features (`session`, `game`, `setup`, `join`, `lobby`, `scoreboard`, `scoring`, `card_detection`, `corrections`, `results`). `game` es el núcleo: entidades, repositorios y providers de lectura compartidos.
+- **Responsabilidades:** tabla de las 11 features (`home`, `session`, `game`, `setup`, `join`, `lobby`, `scoreboard`, `scoring`, `card_detection`, `corrections`, `results`). `game` es el núcleo: entidades, repositorios y providers de lectura compartidos.
   → [DT 4.2](../../docs/design/technical-design.md#42-contenido-y-responsabilidad-de-cada-feature) · título: "4.2 Contenido y responsabilidad de cada feature"
 
 ## Estado (DT 5)
@@ -35,7 +35,7 @@ description: Índice de arquitectura, estado, navegación, dominio, errores y de
 
 - **Rutas:** 12 rutas de `/` a `/game/:gameId/results`.
   → [DT 7.1](../../docs/design/technical-design.md#71-rutas) · título: "7.1 Rutas"
-- **Reglas:** nunca cadenas sueltas (rutas tipadas o constantes en `routes.dart`); `redirect` global por sesión (reconexión); navegación reactiva por `status` con `ref.listen`; deep links fuera de la v1.
+- **Reglas:** rutas como constantes de la clase `Routes` en `core/router/routes.dart`, nunca cadenas sueltas; `redirect` global por sesión (reconexión); navegación reactiva por `status` con `ref.listen`; deep links fuera de la v1.
   → [DT 7.2](../../docs/design/technical-design.md#72-reglas) · título: "7.2 Reglas"
 
 ## Dominio (DT 9)
@@ -53,9 +53,9 @@ description: Índice de arquitectura, estado, navegación, dominio, errores y de
 
 ## Dependencias (DT 12)
 
-- **De ejecución, por fase:** fase 1 (Riverpod, `go_router`, `freezed_annotation`, `json_annotation`, `firebase_core`, `cloud_firestore`, `firebase_auth`, `shared_preferences`, l10n, `mobile_scanner`, `qr_flutter`, `share_plus`, `wakelock_plus`); fase 2 (`camera`, `tflite_flutter`, `image`, `permission_handler`); fase 7 (`firebase_app_check`).
+- **De ejecución, por fase:** fase 1 (`material_ui`, Riverpod, `go_router`, `freezed_annotation`, `json_annotation`, `firebase_core`, `cloud_firestore`, `firebase_auth`, `shared_preferences`, l10n, `mobile_scanner`, `qr_flutter`, `share_plus`, `wakelock_plus`); fase 2 (`camera`, `tflite_flutter`, `image`, `permission_handler`); fase 7 (`firebase_app_check`).
   → [DT 12.1](../../docs/design/technical-design.md#121-de-ejecución-dependencies) · título: "12.1 De ejecución (`dependencies`)"
-- **De desarrollo:** `build_runner`, `freezed`, `json_serializable`, `riverpod_generator`, `riverpod_lint`, `custom_lint`, `flutter_lints`, `mocktail` y `fake_cloud_firestore`.
+- **De desarrollo:** `build_runner`, `freezed`, `json_serializable`, `riverpod_generator`, `riverpod_lint` (solo en `plugins:` de `analysis_options.yaml`, no en `pubspec.yaml`), `flutter_lints`, `mocktail` y `fake_cloud_firestore`.
   → [DT 12.2](../../docs/design/technical-design.md#122-de-desarrollo-dev_dependencies) · título: "12.2 De desarrollo (`dev_dependencies`)"
 - **No se añaden:** `get_it`, `injectable`, `provider`, `bloc`, `dartz`, `fpdart`, Cloud Functions, Cloud Storage y `firebase_dynamic_links`.
   → [DT 12.3](../../docs/design/technical-design.md#123-decisiones-sobre-lo-que-no-se-añade) · título: "12.3 Decisiones sobre lo que NO se añade"
@@ -71,6 +71,6 @@ description: Índice de arquitectura, estado, navegación, dominio, errores y de
 
 ## Pendiente: no decidir sin preguntar
 
-- **Rutas tipadas o constantes:** DT 7.2 admite `TypedGoRoute` o constantes en `routes.dart`. `TypedGoRoute` necesita `go_router_builder`, que no está en DT 12.
 - **Hooks de Flutter:** DT 5.2 los menciona, pero `flutter_hooks` no está en DT 12. Usa `StatefulWidget` mientras no se decida.
-- **Versiones mínimas** (`minSdk`, iOS) e **identificadores provisionales** de la app → [DT 16.2](../../docs/design/technical-design.md#162-pendientes-que-se-resolverán-durante-el-desarrollo), puntos 1 y 3.
+- **Versiones mínimas:** fijadas para la fase 1 en el README (Android 24, iOS 15.0); hay que revisarlas al añadir los paquetes de la fase 2 → [DT 16.2](../../docs/design/technical-design.md#162-pendientes-que-se-resolverán-durante-el-desarrollo), punto 1.
+- **Identificadores** `com.iniclive.continental_score` (Android) y `com.iniclive.continentalScore` (iOS): son provisionales y cambiarlos obliga a repetir `flutterfire configure` → DT 16.2, punto 3.

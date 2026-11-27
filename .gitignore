@@ -1,0 +1,63 @@
+# Varios
+*.class
+*.log
+*.pyc
+*.swp
+.DS_Store
+.atom/
+.build/
+.buildlog/
+.history
+.svn/
+.swiftpm/
+migrate_working_dir/
+
+# IntelliJ
+*.iml
+*.ipr
+*.iws
+.idea/
+
+# .vscode/ se versiona: tiene las tareas y lanzadores del proyecto.
+
+# Flutter, Dart y pub
+**/doc/api/
+**/ios/Flutter/.last_build_id
+.dart_tool/
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+/build/
+/coverage/
+
+# Símbolos y ofuscación
+app.*.symbols
+app.*.map.json
+
+# Artefactos de compilación de Android Studio
+/android/app/debug
+/android/app/profile
+/android/app/release
+
+# Vista previa de widgets
+.widget_preview/
+
+# Código generado: lo regeneran build_runner y `flutter pub get` (DT 13.7, 14.2)
+*.g.dart
+*.freezed.dart
+lib/l10n/app_localizations*.dart
+
+# Secretos: claves de firma, cuentas de servicio y .env (DT 13.7, 14.2)
+*.jks
+*.keystore
+key.properties
+service-account*.json
+*-firebase-adminsdk-*.json
+.env
+.env.*
+
+# Datos locales de los emuladores de Firebase
+.emulator-data/
+
+# Preferencias personales de Claude Code
+.claude/settings.local.json

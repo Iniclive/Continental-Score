@@ -1,0 +1,4 @@
+# Localización (DT 11.3, DV 6): solo español, en lib/l10n.
+template-arb-file: app_es.arb
+# AppLocalizations.of(context) no nulo: evita el operador `!` (DT 13.4).
+nullable-getter: false

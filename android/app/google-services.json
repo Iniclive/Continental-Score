@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1048421128941",
+    "project_id": "continental-score",
+    "storage_bucket": "continental-score.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1048421128941:android:b1ee86a620fb5a1ae30ae4",
+        "android_client_info": {
+          "package_name": "com.iniclive.continental_score"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAK8evI-3wwkkxqtZ24S2OxXVB5roZbqzs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

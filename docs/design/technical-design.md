@@ -137,6 +137,7 @@ continental_score/
    ├─ shared/
    │  └─ widgets/                   # widgets genéricos sin conocimiento del dominio
    └─ features/
+      ├─ home/                      # pantalla de inicio (solo presentation)
       ├─ session/                   # auth anónima, sesión local, reconexión
       ├─ game/                      # NÚCLEO compartido: entidades, repos y datos de la partida
       ├─ setup/                     # crear partida (2 pantallas)
@@ -175,6 +176,7 @@ Una feature **solo crea las carpetas que necesita**. Por ejemplo, `lobby` no tie
 
 | Feature | Responsabilidad | Domain destacado | Data destacado |
 |---|---|---|---|
+| `home` | Pantalla de inicio con las dos acciones de entrada (DF 5.1) | (solo `presentation`) | (no tiene) |
 | `session` | Identidad anónima y reconexión (DF 5.10) | `Session`, `RestoreSessionUseCase` | `AuthDataSource`, `SessionLocalDataSource` (`shared_preferences`) |
 | `game` | Modelo y acceso a la partida, jugadores y puntuaciones | `Game`, `GameRules`, `Player`, `Score`, `ScoreEdit`, `CardValue`, `RoundOutcome`, `Standing`, `StandingsCalculator`, repositorios | `GameFirestoreDataSource`, DTOs, mapeadores |
 | `setup` | Crear partida en 2 pantallas (DF 5.2) | `CreateGameUseCase`, `GameRules.defaults()`, `DefaultRounds` (7 contratos) | (usa `game`) |
@@ -451,7 +453,7 @@ Genéricos y sin conocimiento del dominio: `AppScaffold`, `PrimaryButton`, `Seco
 
 ## 7.2 Reglas
 
-- **Rutas tipadas** (`TypedGoRoute`) o constantes en `routes.dart`; nunca cadenas sueltas en los widgets.
+- **Rutas como constantes en `routes.dart`** (clase `Routes`, con funciones para las que llevan parámetros, como `Routes.game(gameId)`); nunca cadenas sueltas en los widgets. Se descarta `TypedGoRoute` para no añadir `go_router_builder`.
 - **`redirect` global** basado en la sesión: al arrancar, si `RestoreSessionUseCase` encuentra una partida activa del usuario, se entra directamente en su estado (lobby, juego o resultados), lo que cubre la reconexión automática (DF 5.10).
 - **Navegación reactiva por estado:** al pasar `status` de `lobby` a `playing` y de `playing` a `finished`, las pantallas navegan con `ref.listen`.
 - **Deep links** (DF 12.7): **decidido: se dejan para más adelante** (fuera de la v1), pero la ruta `/join?code=...` ya queda definida para activarlos después con App Links / Universal Links.
@@ -713,6 +715,7 @@ Implementaciones:
 
 | Paquete | Uso | Fase |
 |---|---|---|
+| `material_ui` | Componentes y tema Material 3. Desde Flutter 3.50 es un paquete aparte del framework (sustituye a `package:flutter/material.dart`) | 1 |
 | `flutter_riverpod`, `riverpod_annotation` | Estado e inyección de dependencias | 1 |
 | `go_router` | Navegación y redirects | 1 |
 | `freezed_annotation`, `json_annotation` | Anotaciones de modelos inmutables y JSON | 1 |
@@ -740,7 +743,7 @@ Implementaciones:
 | `build_runner` | Ejecuta la generación de código |
 | `freezed`, `json_serializable` | Generadores de modelos |
 | `riverpod_generator` | Generador de providers |
-| `riverpod_lint`, `custom_lint` | Lints específicos de Riverpod |
+| `riverpod_lint` | Lints específicos de Riverpod. Desde la 3.x es un plugin de `analysis_server_plugin`: se activa solo en `plugins:` de `analysis_options.yaml` (no va en `pubspec.yaml`) y ya no necesita `custom_lint` |
 | `flutter_lints` (mínimo) o `very_good_analysis` (más estricto) | Reglas de análisis estático |
 | `flutter_test`, `integration_test` (SDK) | Pruebas de widgets e integración |
 | `mocktail` | Dobles de prueba sin generación de código |
@@ -810,7 +813,7 @@ Cada práctica indica **cómo se aplica en este proyecto** y **cómo se verifica
 
 | Práctica | Aplicación | Verificación |
 |---|---|---|
-| Rutas declarativas y tipadas | `go_router` + `routes.dart` | Revisión |
+| Rutas declarativas, como constantes | `go_router` + `routes.dart` (sección 7.2) | Revisión |
 | Estilos solo desde `ThemeData` y tokens | Sin colores/tamaños sueltos | Revisión; lint personalizado opcional |
 | Sin textos literales en widgets | ARB + `AppLocalizations` | Revisión |
 | Responsive y accesible | Sección 11.2 | Pruebas manuales; pruebas de widget con texto grande |

@@ -1,0 +1,49 @@
+name: continental_score
+description: "Marcador del juego de cartas Continental."
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.14.0
+
+# Dependencias de la fase 1 (DT 12.1). Las de cámara y TFLite se añaden en la fase 2.
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  material_ui: ^1.11.1
+  flutter_riverpod: ^3.5.0
+  riverpod_annotation: ^4.0.8
+  go_router: ^18.1.4
+  freezed_annotation: ^3.1.0
+  json_annotation: ^4.12.0
+  firebase_core: ^5.2.0
+  cloud_firestore: ^7.2.0
+  firebase_auth: ^7.1.0
+  shared_preferences: ^2.5.6
+  intl: ^0.20.3
+  mobile_scanner: ^7.5.0
+  qr_flutter: ^4.1.0
+  share_plus: ^13.3.1
+  wakelock_plus: ^1.8.2
+
+# Dependencias de desarrollo (DT 12.2).
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  integration_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  build_runner: ^2.17.1
+  freezed: ^4.0.3
+  json_serializable: ^6.15.2
+  riverpod_generator: ^4.0.10
+  mocktail: ^1.0.5
+  fake_cloud_firestore: ^4.5.0
+
+flutter:
+  uses-material-design: true
+  # Genera AppLocalizations a partir de l10n.yaml en cada `flutter pub get`.
+  generate: true
