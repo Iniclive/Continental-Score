@@ -75,7 +75,7 @@ presentation ──▶ domain ◀── data
 **Reglas de dependencia (se comprueban en revisión de código):**
 
 1. `domain` no depende de ninguna otra capa ni de paquetes de plataforma (solo `freezed_annotation` para las entidades).
-2. `presentation` nunca importa `data`: usa casos de uso y repositorios por su interfaz. Solo el **cableado** (providers de repositorio) conoce las implementaciones.
+2. `presentation` nunca importa `data`: usa casos de uso y repositorios por su interfaz. Solo el **cableado** (providers de repositorio) conoce las implementaciones. La única excepción es `data/providers/`: los providers de casos de uso (en `presentation/providers/`) leen de ahí el provider del repositorio, que devuelve la interfaz del dominio y nunca la implementación.
 3. Los DTO de Firestore (con `Timestamp`, `DocumentSnapshot`...) no salen de `data`: se convierten a entidades con mapeadores.
 4. Una feature no importa la `presentation` de otra. Lo compartido sube a `game` (dominio y datos comunes), a `shared/widgets` o a `core`.
 

@@ -9,7 +9,7 @@ paths:
 Regla obligatoria. Si crees que no encaja en un caso concreto, pregunta antes de saltártela.
 
 - **Nunca** importes Flutter, Firebase, Riverpod ni otra capa desde `domain`; solo `freezed_annotation`. → [DT 3.1](../../docs/design/technical-design.md#31-capas-por-feature)
-- **Nunca** importes `data` desde `presentation`: usa casos de uso y repositorios por su interfaz. → [DT 3.1](../../docs/design/technical-design.md#31-capas-por-feature)
+- **Nunca** importes `data` desde `presentation`: usa casos de uso y repositorios por su interfaz. Única excepción: `data/providers/`, cuyos providers devuelven la interfaz del dominio. → [DT 3.1](../../docs/design/technical-design.md#31-capas-por-feature)
 - **Nunca** saques de `data` un DTO, `Timestamp` o `DocumentSnapshot`: conviértelos con un mapeador. → [DT 3.1](../../docs/design/technical-design.md#31-capas-por-feature)
 - **Nunca** importes la `presentation` de otra feature: lo compartido sube a `game`, `shared/widgets` o `core`. → [DT 3.1](../../docs/design/technical-design.md#31-capas-por-feature)
 - **Siempre** pon el cableado (Firestore, repositorios, fuentes de datos) en `data/providers/`, devolviendo el tipo de la interfaz, y los casos de uso, streams y controladores en `presentation/providers/`. → [DT 3.2](../../docs/design/technical-design.md#32-dónde-viven-los-providers)
