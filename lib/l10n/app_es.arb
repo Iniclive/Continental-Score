@@ -1,0 +1,7 @@
+{
+  "@@locale": "es",
+  "appTitle": "Continental Score",
+  "@appTitle": {
+    "description": "Nombre de la app: título del sistema y de la pantalla de inicio."
+  }
+}

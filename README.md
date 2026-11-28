@@ -19,7 +19,7 @@ Marcador para el juego de cartas **Continental**. Cada jugador apunta su puntuac
 - GitHub CLI (`gh`), para los issues y las PR.
 - iOS necesita un Mac con Xcode; no se puede compilar desde Windows.
 
-Las versiones mínimas de Android e iOS se fijarán al añadir las dependencias ([DT 16.2](docs/design/technical-design.md#162-pendientes-que-se-resolverán-durante-el-desarrollo)).
+Versiones mínimas ([DT 16.2](docs/design/technical-design.md#162-pendientes-que-se-resolverán-durante-el-desarrollo)): Android `minSdk` 24 e iOS 15.0. Son las que exigen los paquetes `firebase_*` y coinciden con las de Flutter 3.50. Se revisarán al añadir los paquetes de la fase 2.
 
 ## Primera vez
 
