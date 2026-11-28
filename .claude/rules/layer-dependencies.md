@@ -8,7 +8,7 @@ paths:
 
 Regla obligatoria. Si crees que no encaja en un caso concreto, pregunta antes de saltártela.
 
-- **Nunca** importes Flutter, Firebase, Riverpod ni otra capa desde `domain`; solo `freezed_annotation`. → [DT 3.1](../../docs/design/technical-design.md#31-capas-por-feature)
+- **Nunca** importes Flutter, Firebase, Riverpod ni otra capa desde `domain`; solo `freezed_annotation`, las librerías `dart:` puras (`dart:math`…) y los archivos de Dart puro de `core/constants/` y `core/error/failure.dart` (nunca `failure_message.dart`, que depende de Flutter). → [DT 3.1](../../docs/design/technical-design.md#31-capas-por-feature) · [DT 9.4](../../docs/design/technical-design.md#94-errores-coreerror)
 - **Nunca** importes `data` desde `presentation`: usa casos de uso y repositorios por su interfaz. → [DT 3.1](../../docs/design/technical-design.md#31-capas-por-feature)
 - **Nunca** saques de `data` un DTO, `Timestamp` o `DocumentSnapshot`: conviértelos con un mapeador. → [DT 3.1](../../docs/design/technical-design.md#31-capas-por-feature)
 - **Nunca** importes la `presentation` de otra feature: lo compartido sube a `game`, `shared/widgets` o `core`. → [DT 3.1](../../docs/design/technical-design.md#31-capas-por-feature)
