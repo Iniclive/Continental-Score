@@ -8,7 +8,7 @@ description: Índice del diseño visual (DV) y del tema, estilos y textos (DT 11
 
 - **Semillas:** `primarySeed` `#1B5E3A` (verde tapete) y `secondarySeed` `#B71C1C` (rojo carmesí). Material 3 con tema claro y oscuro.
   → [DV 2.1](../../docs/design/visual-design.md#21-colores-base-y-generación-de-esquema) · título: "2.1 Colores base y generación de esquema"
-- **Roles de `ColorScheme`:** valor claro/oscuro fijado para cada rol, centralizado en `lib/core/theme/app_theme.dart`. Los widgets solo leen `Theme.of(context).colorScheme`.
+- **Roles de `ColorScheme`:** valor claro/oscuro fijado para cada rol, centralizado en `lib/core/theme/app_theme.dart`. Los widgets solo leen `Theme.of(context).colorScheme`. El modo sigue al sistema (`ThemeMode.system`), sin selector.
   → [DV 2.2](../../docs/design/visual-design.md#22-roles-de-colorscheme-modo-claro-y-modo-oscuro) · título: "2.2 Roles de `ColorScheme` (Modo Claro y Modo Oscuro)"
 - **`GameColors`:** `ThemeExtension` en `lib/core/theme/game_colors.dart` con 7 tokens: líder, bono de cierre, guía del escáner (neutra / estable), editado, pendiente y enviado.
   → [DV 2.3](../../docs/design/visual-design.md#23-extensión-semántica-de-juego-gamecolors) · título: "2.3 Extensión semántica de juego (`GameColors`)"
@@ -57,7 +57,7 @@ Mapa de flujos → [DV 5.1](../../docs/design/visual-design.md#51-mapa-general-d
 
 ## Textos (DV 6, DT 11.3)
 
-- **Catálogo ARB:** claves en inglés camelCase con prefijo de pantalla (`home…`, `setup…`, `join…`, `lobby…`, `game…`, `results…`), texto en español, placeholders `{…}` y plurales ICU (`scannerLiveCounter`). Reutiliza la clave del catálogo antes de crear otra.
+- **Catálogo ARB:** claves en inglés camelCase con prefijo de pantalla (`home…`, `setup…`, `join…`, `lobby…`, `game…`, `results…`) o `common…` para los textos compartidos (estados de `AsyncValueView`, `Failure` genéricos), texto en español, placeholders `{…}` y plurales ICU (`scannerLiveCounter`). Reutiliza la clave del catálogo antes de crear otra.
   → [DV 6](../../docs/design/visual-design.md#6-catálogo-base-de-textos-app_esarb) · título: "6. Catálogo base de textos (`app_es.arb`)"
 - **Localización:** solo español, en `lib/l10n/app_es.arb` con `AppLocalizations.of(context)`; ningún literal en widgets. Los mensajes de `Failure` se traducen en la UI con un `switch` exhaustivo.
   → [DT 11.3](../../docs/design/technical-design.md#113-localización) · título: "11.3 Localización"
@@ -65,6 +65,5 @@ Mapa de flujos → [DV 5.1](../../docs/design/visual-design.md#51-mapa-general-d
 ## Pendiente: no decidir sin preguntar
 
 - **Iconos SVG de palos:** DV 3.3 pide 4 SVG en `assets/icons/`, pero no hay archivos ni un paquete para pintarlos en DT 12 (por ejemplo, `flutter_svg`). Pregunta antes de añadir ninguno.
-- **Modo de tema:** DV 2.2 define claro y oscuro, pero no si se sigue al sistema o hay un selector.
 - **Paquetes con el Material antiguo:** `mobile_scanner` y `qr_flutter` importan aún `package:flutter/material.dart`. `material_ui` ofrece `MaterialUiCompatibilityBridge` para darles su tema y localización. Aceptado por ahora; hay que resolverlo, como muy tarde, al usar `QrScannerView` (`join`) o `InviteCard` (QR de `setup` y `lobby`).
 - **Nombre de la app:** "Continental Score" es provisional ([DT 16.2](../../docs/design/technical-design.md#162-pendientes-que-se-resolverán-durante-el-desarrollo), punto 3); afecta a `appTitle`.
