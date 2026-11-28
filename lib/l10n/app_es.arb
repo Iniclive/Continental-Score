@@ -4,6 +4,18 @@
   "@appTitle": {
     "description": "Nombre de la app: título del sistema y de la pantalla de inicio."
   },
+  "homeSubtitle": "Puntuación rápida por ronda",
+  "@homeSubtitle": {
+    "description": "Inicio: subtítulo bajo el nombre de la app."
+  },
+  "homeCreateGame": "Crear partida",
+  "@homeCreateGame": {
+    "description": "Inicio: acción primaria para crear una partida."
+  },
+  "homeJoinGame": "Unirse a partida",
+  "@homeJoinGame": {
+    "description": "Inicio: acción secundaria para unirse por QR o código."
+  },
   "joinErrorNotFound": "No hemos encontrado esa partida o ya ha caducado.",
   "@joinErrorNotFound": {
     "description": "Error GameNotFound: la partida no existe o ha caducado."

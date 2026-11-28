@@ -329,7 +329,7 @@ class StandingTile extends StatelessWidget {
 | Widget | Tipo |
 |---|---|
 | `HomeScreen` | Pantalla |
-| `HomeActionButton` ("Crear partida", "Unirse a partida") | Dumb (`shared`) |
+| `PrimaryButton` ("Crear partida") y `SecondaryButton` ("Unirse a partida") | Dumb (`shared`, sección 6.4) |
 
 ### Crear partida (DF 5.2)
 

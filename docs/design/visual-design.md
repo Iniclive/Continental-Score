@@ -116,6 +116,11 @@ Basado en retícula de `4 dp`:
 - `normal = Duration(milliseconds: 250)` (despliegue de `ExpansionTile`, transiciones de estado)
 - `slow = Duration(milliseconds: 400)` (animaciones de entrada, transición de marco de escáner)
 
+### Tamaños (`AppSizes`)
+Recogen las medidas mínimas de las secciones 4.1 y 4.3:
+- `minTouchTarget = 48.0` (lado mínimo de toda zona táctil y altura mínima de las acciones secundarias y terciarias)
+- `primaryButtonHeight = 52.0` (altura mínima de la acción primaria)
+
 ## 3.3 Iconografía
 
 - **Librería base:** Material Icons (`Icons.*`), usando variantes `rounded` o `outlined` para acciones neutras y `filled` para estados activos/seleccionados.
@@ -201,6 +206,8 @@ Toda pantalla conectada a streams o peticiones de Firestore implementa estados u
 ## 5.2 Inicio (`/`)
 
 Pantalla limpia centrada en las dos únicas acciones de entrada. Si `RestoreSessionUseCase` detecta una partida activa al arrancar, redirige automáticamente antes de mostrar esta vista.
+
+> **Palos de la cabecera (decidido):** los iconos `♠ ♥ ♦ ♣` (sección 3.3) se añaden en la fase 7, Publicación (DT 15), junto con los iconos de la app. Hasta entonces la pantalla se muestra sin ellos.
 
 ```
 +---------------------------------------+

@@ -1,3 +1,4 @@
+import 'package:continental_score/core/theme/app_sizes.dart';
 import 'package:continental_score/core/theme/app_theme.dart';
 import 'package:continental_score/core/theme/game_colors.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -54,6 +55,20 @@ void main() {
         expect(read(dark.colorScheme), Color(darkValue));
       });
     }
+
+    test('buttons are at least 48 x 48 dp', () {
+      const minimum = Size.square(AppSizes.minTouchTarget);
+      for (final theme in [light, dark]) {
+        final styles = [
+          theme.filledButtonTheme.style,
+          theme.outlinedButtonTheme.style,
+          theme.textButtonTheme.style,
+        ];
+        for (final style in styles) {
+          expect(style?.minimumSize?.resolve({}), minimum);
+        }
+      }
+    });
 
     test('registers GameColors for each brightness', () {
       expect(light.extension<GameColors>(), GameColors.light);

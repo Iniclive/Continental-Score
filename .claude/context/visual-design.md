@@ -19,7 +19,7 @@ description: Índice del diseño visual (DV) y del tema, estilos y textos (DT 11
 
 - **Escala tipográfica:** fuente del sistema; roles de `TextTheme` de `displaySmall` (36 sp) a `labelSmall` (11 sp), cada uno con su uso. Puntuaciones, contadores, temporizadores, códigos y desgloses llevan `FontFeature.tabularFigures()`.
   → [DV 3.1](../../docs/design/visual-design.md#31-escala-tipográfica-texttheme) · título: "3.1 Escala tipográfica (`TextTheme`)"
-- **Tokens:** `AppSpacing` (retícula de 4: `xs` 4 · `sm` 8 · `md` 16 · `lg` 24 · `xl` 32), `AppRadius` (`sm` 8 · `md` 12 · `lg` 16 · `sheet` 24 · `full` 999) y `AppDurations` (`fast` 150 · `normal` 250 · `slow` 400 ms). Prohibidos los valores arbitrarios.
+- **Tokens:** `AppSpacing` (retícula de 4: `xs` 4 · `sm` 8 · `md` 16 · `lg` 24 · `xl` 32), `AppRadius` (`sm` 8 · `md` 12 · `lg` 16 · `sheet` 24 · `full` 999) y `AppDurations` (`fast` 150 · `normal` 250 · `slow` 400 ms) y `AppSizes` (`minTouchTarget` 48 · `primaryButtonHeight` 52). Prohibidos los valores arbitrarios.
   → [DV 3.2](../../docs/design/visual-design.md#32-tokens-de-diseño-coretheme) · título: "3.2 Tokens de diseño (`core/theme/`)"
 - **Iconografía:** Material Icons (`rounded`/`outlined` en acciones neutras, `filled` en estados activos). 4 SVG de palos en `assets/icons/`, solo como marca. Tabla de icono por concepto con su etiqueta de `Semantics`.
   → [DV 3.3](../../docs/design/visual-design.md#33-iconografía) · título: "3.3 Iconografía"
@@ -64,6 +64,6 @@ Mapa de flujos → [DV 5.1](../../docs/design/visual-design.md#51-mapa-general-d
 
 ## Pendiente: no decidir sin preguntar
 
-- **Iconos SVG de palos:** DV 3.3 pide 4 SVG en `assets/icons/`, pero no hay archivos ni un paquete para pintarlos en DT 12 (por ejemplo, `flutter_svg`). Pregunta antes de añadir ninguno.
+- **Iconos SVG de palos:** DV 3.3 pide 4 SVG en `assets/icons/`, pero no hay archivos ni un paquete para pintarlos en DT 12 (por ejemplo, `flutter_svg`). Decidido: se añaden en la fase 7, Publicación (DT 15), junto con los iconos de la app, y hasta entonces el inicio va sin ellos (DV 5.2). Pregunta antes de añadir el paquete.
 - **Paquetes con el Material antiguo:** `mobile_scanner` y `qr_flutter` importan aún `package:flutter/material.dart`. `material_ui` ofrece `MaterialUiCompatibilityBridge` para darles su tema y localización. Aceptado por ahora; hay que resolverlo, como muy tarde, al usar `QrScannerView` (`join`) o `InviteCard` (QR de `setup` y `lobby`).
 - **Nombre de la app:** "Continental Score" es provisional ([DT 16.2](../../docs/design/technical-design.md#162-pendientes-que-se-resolverán-durante-el-desarrollo), punto 3); afecta a `appTitle`.
