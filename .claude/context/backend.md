@@ -8,7 +8,7 @@ description: Índice de arquitectura, estado, navegación, dominio, errores y de
 
 - **Tres capas por feature:** `presentation` (UI y providers de estado) → `domain` (Dart puro) ← `data` (Firestore, TFLite, local).
   → [DT 3.1](../../docs/design/technical-design.md#31-capas-por-feature) · título: "3.1 Capas por feature"
-- **Las 4 reglas de dependencia:** (1) `domain` no importa otras capas ni paquetes de plataforma, salvo `freezed_annotation`; (2) `presentation` nunca importa `data`; (3) los DTO no salen de `data`; (4) una feature no importa la `presentation` de otra.
+- **Las 4 reglas de dependencia:** (1) `domain` no importa otras capas ni paquetes de plataforma, salvo `freezed_annotation`, `dart:` puro, `core/constants/` y `core/error/failure.dart`; (2) `presentation` nunca importa `data`; (3) los DTO no salen de `data`; (4) una feature no importa la `presentation` de otra.
   → [DT 3.1](../../docs/design/technical-design.md#31-capas-por-feature) · título: "3.1 Capas por feature"
 - **Dónde viven los providers:** cableado (`FirebaseFirestore`, repositorios) en `data/providers/`, devolviendo el tipo de la interfaz; casos de uso, streams y controladores en `presentation/providers/`. `domain` no conoce Riverpod.
   → [DT 3.2](../../docs/design/technical-design.md#32-dónde-viven-los-providers) · título: "3.2 Dónde viven los providers"
@@ -19,7 +19,7 @@ description: Índice de arquitectura, estado, navegación, dominio, errores y de
 
 - **Árbol del proyecto:** `lib/{core,shared,features,l10n}`, `bootstrap.dart`, `app.dart`; `test/` espeja `lib/`.
   → [DT 4](../../docs/design/technical-design.md#4-estructura-de-carpetas) · título: "4. Estructura de carpetas"
-- **Estructura interna:** `domain/{entities,repositories,usecases}`, `data/{datasources,models,mappers,repositories,providers}`, `presentation/{screens,widgets,providers}`. Solo se crean las carpetas necesarias.
+- **Estructura interna:** `domain/{entities,repositories,services,usecases}` (`services` para lógica pura que no es entidad ni caso de uso, como `StandingsCalculator`), `data/{datasources,models,mappers,repositories,providers}`, `presentation/{screens,widgets,providers}`. Solo se crean las carpetas necesarias.
   → [DT 4.1](../../docs/design/technical-design.md#41-estructura-interna-de-una-feature) · título: "4.1 Estructura interna de una feature"
 - **Responsabilidades:** tabla de las 11 features (`home`, `session`, `game`, `setup`, `join`, `lobby`, `scoreboard`, `scoring`, `card_detection`, `corrections`, `results`). `game` es el núcleo: entidades, repositorios y providers de lectura compartidos.
   → [DT 4.2](../../docs/design/technical-design.md#42-contenido-y-responsabilidad-de-cada-feature) · título: "4.2 Contenido y responsabilidad de cada feature"
@@ -40,7 +40,7 @@ description: Índice de arquitectura, estado, navegación, dominio, errores y de
 
 ## Dominio (DT 9)
 
-- **Entidades:** `freezed` inmutables; enums `CardValue` (14), `RoundOutcome`, `BonusMode`, `GameStatus`. La conversión a claves de Firestore solo se hace en los DTO.
+- **Entidades:** `freezed` inmutables; enums `CardValue` (14), `RoundOutcome`, `BonusMode`, `GameStatus`, `PlayerStatus`, `SubmitResult`. La conversión a claves de Firestore solo se hace en los DTO. `Player` no lleva `order` (el hueco es el orden de unión) y `Game.totalRounds` se deriva de `rules.rounds`; el documento de Firestore sí los conserva.
   → [DT 9.1](../../docs/design/technical-design.md#91-entidades-principales-todas-freezed-inmutables) · título: "9.1 Entidades principales (todas `freezed`, inmutables)"
 - **`StandingsCalculator`:** bono solo con `closedClean` (fijo `-step`, incremental `-step × ronda`); empates 1-2-2-4 solo en `assignPositions`; ganadores = `position == 1`; los eliminados van al final, sin posición, y no ganan.
   → [DT 9.2](../../docs/design/technical-design.md#92-cálculo-de-totales-puro-y-probado) · título: "9.2 Cálculo de totales (puro y probado)"

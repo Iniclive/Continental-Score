@@ -157,6 +157,7 @@ features/<feature>/
 ├─ domain/
 │  ├─ entities/        # modelos freezed (puros)
 │  ├─ repositories/    # interfaces abstractas
+│  ├─ services/        # lógica pura que no es entidad ni caso de uso (StandingsCalculator)
 │  └─ usecases/        # una clase por caso de uso
 ├─ data/
 │  ├─ datasources/     # Firestore, TFLite, shared_preferences
@@ -178,12 +179,12 @@ Una feature **solo crea las carpetas que necesita**. Por ejemplo, `lobby` no tie
 |---|---|---|---|
 | `home` | Pantalla de inicio con las dos acciones de entrada (DF 5.1) | (solo `presentation`) | (no tiene) |
 | `session` | Identidad anónima y reconexión (DF 5.10) | `Session`, `RestoreSessionUseCase` | `AuthDataSource`, `SessionLocalDataSource` (`shared_preferences`) |
-| `game` | Modelo y acceso a la partida, jugadores y puntuaciones | `Game`, `GameRules`, `Player`, `Score`, `ScoreEdit`, `CardValue`, `RoundOutcome`, `Standing`, `StandingsCalculator`, repositorios | `GameFirestoreDataSource`, DTOs, mapeadores |
+| `game` | Modelo y acceso a la partida, jugadores y puntuaciones | `Game`, `GameRules`, `Player`, `Score`, `ScoreEdit`, `CardValue`, `RoundOutcome`, `Standing`, `StandingsCalculator`, `InviteCodeGenerator`, repositorios y sus datos de entrada (`NewGame`, `ScoreDraft`, `ScoreCorrection`) | `GameFirestoreDataSource`, DTOs, mapeadores |
 | `setup` | Crear partida en 2 pantallas (DF 5.2) | `CreateGameUseCase`, `GameRules.defaults()`, `DefaultRounds` (7 contratos) | (usa `game`) |
 | `join` | Unirse por QR/código (DF 5.3) | `JoinGameUseCase`, `ResolveInviteUseCase` | (usa `game`) |
 | `lobby` | Sala de espera y arranque (DF 5.4) | `StartGameUseCase`, `UpdateExpectedPlayersUseCase` (solo anfitrión, entre unidos y 8) | (usa `game`) |
 | `scoreboard` | Pantalla de juego y progreso de ronda (DF 5.5, 5.8) | `GetRoundProgressUseCase` (quién ha apuntado y quién falta) | (usa `game`) |
-| `scoring` | Puntuar y confirmar (DF 5.6) | `ScoreDraft`, `SubmitScoreUseCase` (guarda y, si era el último, avanza la ronda), `CalculateHandPointsUseCase` | (usa `game`) |
+| `scoring` | Puntuar y confirmar (DF 5.6) | `SubmitScoreUseCase` (guarda y, si era el último, avanza la ronda), `CalculateHandPointsUseCase` | (usa `game`) |
 | `card_detection` | Detección de cartas (DF 6) | `CardDetector` (interfaz), `DetectedCard`, `CardFrame`, `StabilityTracker` | `TfliteCardDetector`, `CardLabelMapper`, preprocesado de imagen |
 | `corrections` | Corregir la última ronda (DF 5.7) y acciones del anfitrión sobre ausentes (DF 5.11) | `CorrectScoreUseCase`, `RemovePlayerUseCase`, `SubmitOnBehalfUseCase` | (usa `game`) |
 | `results` | Ganador y repetir partida (DF 5.9) | `RepeatGameUseCase`, `ComputeWinnersUseCase` | (usa `game`) |
@@ -581,6 +582,8 @@ abstract class ScoreEdit with _$ScoreEdit {
 ```
 
 > Uso de **enums** con nombre en vez de cadenas ("K", "JOKER") dentro de la app. La conversión a las claves de Firestore se hace solo en los DTO.
+
+> **`Player` sin `order`:** el hueco (`slot`) ya refleja el orden de unión y es el desempate visual de la clasificación (9.2), así que la entidad no lleva el campo `order` de DF 7. `Game.totalRounds` se deriva de `rules.rounds` en lugar de guardarse aparte. El cambio afecta solo a las entidades: el documento de Firestore (DF 7) conserva `order` y `totalRounds`, y es el DTO quien los escribe y los lee.
 
 ## 9.2 Cálculo de totales (puro y probado)
 
