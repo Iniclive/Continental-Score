@@ -3,5 +3,45 @@
   "appTitle": "Continental Score",
   "@appTitle": {
     "description": "Nombre de la app: título del sistema y de la pantalla de inicio."
+  },
+  "joinErrorNotFound": "No hemos encontrado esa partida o ya ha caducado.",
+  "@joinErrorNotFound": {
+    "description": "Error GameNotFound: la partida no existe o ha caducado."
+  },
+  "joinErrorFull": "La partida ya está completa.",
+  "@joinErrorFull": {
+    "description": "Error GameFull: la partida ya tiene todos los jugadores."
+  },
+  "joinErrorNameTaken": "Ese nombre ya está en uso en esta partida.",
+  "@joinErrorNameTaken": {
+    "description": "Error NameTaken: ya hay un jugador con ese nombre."
+  },
+  "joinErrorOffline": "No hay conexión. Revisa tu red e inténtalo de nuevo.",
+  "@joinErrorOffline": {
+    "description": "Error NetworkFailure: sin conexión o Firestore no responde."
+  },
+  "commonLoading": "Cargando...",
+  "@commonLoading": {
+    "description": "Texto por defecto del estado de carga (AsyncValueView)."
+  },
+  "commonRetry": "Reintentar",
+  "@commonRetry": {
+    "description": "Botón del estado de error para repetir la operación."
+  },
+  "commonBackHome": "Volver al inicio",
+  "@commonBackHome": {
+    "description": "Botón del estado de error cuando no se puede reintentar."
+  },
+  "commonErrorGameAlreadyStarted": "La partida ya ha empezado.",
+  "@commonErrorGameAlreadyStarted": {
+    "description": "Error GameAlreadyStarted."
+  },
+  "commonErrorPermissionDenied": "No tienes permiso para hacer esto.",
+  "@commonErrorPermissionDenied": {
+    "description": "Error PermissionDeniedFailure: las reglas de seguridad rechazan la operación."
+  },
+  "commonErrorUnknown": "Algo ha ido mal. Inténtalo de nuevo.",
+  "@commonErrorUnknown": {
+    "description": "Error UnknownFailure o cualquier error inesperado."
   }
 }

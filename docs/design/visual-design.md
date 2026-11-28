@@ -32,6 +32,8 @@ La estética de la aplicación sigue las guías de **Material 3** (`useMaterial3
 
 Centralizado en `lib/core/theme/app_theme.dart`. Todos los widgets consumen estos tokens mediante `Theme.of(context).colorScheme`.
 
+**Modo de tema (decidido):** la app **sigue al sistema** (`ThemeMode.system`) y no ofrece selector propio: el diseño funcional no contempla una pantalla de ajustes.
+
 | Rol Material 3 | Modo Claro | Modo Oscuro | Uso principal en la app |
 |---|---|---|---|
 | `primary` | `#1B5E3A` | `#88D6A7` | Botón principal (`FilledButton`), paso activo, selección |
@@ -561,7 +563,7 @@ Se muestra automáticamente al completar la última ronda (`status == GameStatus
 
 # 6. Catálogo base de textos (`app_es.arb`)
 
-Todos los literales de la interfaz se centralizan en `lib/l10n/app_es.arb`. A continuación se recogen las claves principales definidas por las pantallas anteriores:
+Todos los literales de la interfaz se centralizan en `lib/l10n/app_es.arb`. Las claves llevan el prefijo de su pantalla; los textos compartidos que no son de ninguna pantalla (estados de carga y error de `AsyncValueView`, mensajes genéricos de `Failure`) usan el prefijo `common` (`commonRetry`, `commonErrorUnknown`). A continuación se recogen las claves principales definidas por las pantallas anteriores:
 
 | Clave ARB | Texto en español (`es`) | Contexto / Pantalla |
 |---|---|---|
