@@ -1,5 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:continental_score/app.dart';
+import 'package:continental_score/features/session/presentation/providers/session_providers.dart';
 import 'package:continental_score/firebase_options.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
@@ -11,14 +12,20 @@ const _useFirebaseEmulator = bool.fromEnvironment('USE_FIREBASE_EMULATOR');
 const _authEmulatorPort = 9099;
 const _firestoreEmulatorPort = 8080;
 
-/// Inicializa Firebase y arranca la app dentro de `ProviderScope` (DT 4).
+/// Inicializa Firebase y arranca la app dentro de un `ProviderScope` (DT 4).
 Future<void> bootstrap() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   if (_useFirebaseEmulator) {
     await _connectToEmulators();
   }
-  runApp(const ProviderScope(child: App()));
+
+  final container = ProviderContainer();
+  // La sesión anónima se lanza ya, pero sin esperarla: la pantalla de inicio
+  // no la necesita, y la primera vez sin red la app no se queda bloqueada.
+  // Las pantallas que necesitan el uid esperan a `sessionProvider`.
+  container.read(sessionProvider);
+  runApp(UncontrolledProviderScope(container: container, child: const App()));
 }
 
 Future<void> _connectToEmulators() async {

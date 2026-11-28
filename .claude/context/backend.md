@@ -8,7 +8,7 @@ description: Índice de arquitectura, estado, navegación, dominio, errores y de
 
 - **Tres capas por feature:** `presentation` (UI y providers de estado) → `domain` (Dart puro) ← `data` (Firestore, TFLite, local).
   → [DT 3.1](../../docs/design/technical-design.md#31-capas-por-feature) · título: "3.1 Capas por feature"
-- **Las 4 reglas de dependencia:** (1) `domain` no importa otras capas ni paquetes de plataforma, salvo `freezed_annotation`; (2) `presentation` nunca importa `data`; (3) los DTO no salen de `data`; (4) una feature no importa la `presentation` de otra.
+- **Las 4 reglas de dependencia:** (1) `domain` no importa otras capas ni paquetes de plataforma, salvo `freezed_annotation`; (2) `presentation` nunca importa `data`, salvo `data/providers/` (devuelven la interfaz); (3) los DTO no salen de `data`; (4) una feature no importa la `presentation` de otra.
   → [DT 3.1](../../docs/design/technical-design.md#31-capas-por-feature) · título: "3.1 Capas por feature"
 - **Dónde viven los providers:** cableado (`FirebaseFirestore`, repositorios) en `data/providers/`, devolviendo el tipo de la interfaz; casos de uso, streams y controladores en `presentation/providers/`. `domain` no conoce Riverpod.
   → [DT 3.2](../../docs/design/technical-design.md#32-dónde-viven-los-providers) · título: "3.2 Dónde viven los providers"

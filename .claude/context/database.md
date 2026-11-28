@@ -10,6 +10,7 @@ description: Índice de datos y seguridad en Firestore (DF 7-8, DT 8, DF 3.1). L
   → [DF 7](../../docs/design/functional-design.md#7-arquitectura-de-datos-propuesta-técnica) · título: "7. Arquitectura de datos (propuesta técnica)"
 - **Permisos:** autenticación anónima; leer sin listar; anfitrión inicia, repite y cambia `expectedPlayers` en `lobby`; cualquier jugador avanza la ronda si están todas las puntuaciones; puntuaciones propias (el anfitrión, las de cualquiera) solo de la ronda en curso o la anterior; reconexión cambia solo `uid`.
   → [DF 8](../../docs/design/functional-design.md#8-seguridad-propuesta-técnica) · título: "8. Seguridad (propuesta técnica)"
+- **Proveedor anónimo:** activado desde `firebase.json` (`auth.providers.anonymous`) con `firebase deploy --only auth`; ese comando solo activa, nunca desactiva. El emulador de Auth no lo necesita. La app inicia sesión al arrancar sin bloquear (`sessionProvider`).
 - **Cuotas del plan Spark:** del orden de 50 000 lecturas y 20 000 escrituras al día; lo que más consume son los listeners. Sin Cloud Functions ni Cloud Storage.
   → [DF 3.1](../../docs/design/functional-design.md#31-firebase-y-cuotas) · título: "3.1 Firebase y cuotas"
 
