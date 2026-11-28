@@ -1,3 +1,4 @@
+import 'package:continental_score/core/theme/app_sizes.dart';
 import 'package:continental_score/core/theme/game_colors.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -20,8 +21,20 @@ abstract final class AppTheme {
 
   static ThemeData _build(ColorScheme scheme, GameColors gameColors) {
     final base = ThemeData(colorScheme: scheme);
+    // Las acciones secundarias y terciarias miden al menos 48 × 48 dp
+    // (DV 4.1 y 4.3). La primaria la dimensiona `PrimaryButton`.
+    const minimumSize = Size.square(AppSizes.minTouchTarget);
     return base.copyWith(
       textTheme: _textTheme(base.textTheme),
+      filledButtonTheme: FilledButtonThemeData(
+        style: FilledButton.styleFrom(minimumSize: minimumSize),
+      ),
+      outlinedButtonTheme: OutlinedButtonThemeData(
+        style: OutlinedButton.styleFrom(minimumSize: minimumSize),
+      ),
+      textButtonTheme: TextButtonThemeData(
+        style: TextButton.styleFrom(minimumSize: minimumSize),
+      ),
       extensions: [gameColors],
     );
   }
